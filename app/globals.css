@@ -1,26 +1,105 @@
 @import "tailwindcss";
 
+/* =======================================
+    БАЗОВЫЕ ПЕРЕМЕННЫЕ ПРОЕКТА
+   ======================================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #F0F0FC;
+  /* фон сайта */
+  --text-main: #000000;
+  /* основной текст */
+  --text-muted: #585858;
+  /* серый текст */
+  --primary: #0202A3;
+  /* синий */
+  --accent: #A0E901;
+  /* кислотный зеленый */
+  --radius-card: 24px;
+  --radius-pill: 999px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* =======================================
+    БАЗОВАЯ СТИЛИСТИКА
+   ======================================= */
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text-main);
+  font-family: var(--font-comfortaa, Arial, sans-serif);
+  overflow-x: hidden;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Заголовки */
+@layer base {
+  h1 {
+    @apply font-bold leading-[1.05] text-[36px] sm:text-[48px] md:text-[64px] text-[color:var(--primary)];
+  }
+
+  h2 {
+    @apply font-semibold leading-[1.1] text-[28px] sm:text-[36px] md:text-[48px] text-[color:var(--primary)];
+  }
+
+  h3 {
+    @apply font-medium text-[20px] text-[color:var(--text-main)];
+  }
+
+  p {
+    @apply text-[16px] md:text-[18px] leading-relaxed text-[color:var(--text-muted)];
+  }
+
+  a {
+    @apply text-[color:var(--text-main)] transition hover:text-[color:var(--primary)];
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =======================================
+    УТИЛИТЫ ДЛЯ БЫСТРОЙ ВЕРСТКИ
+   ======================================= */
+@layer utilities {
+
+  /* Контейнер */
+  .wrapper {
+    @apply mx-auto w-full max-w-[1400px] px-4 md:px-6;
+  }
+
+  /* Вертикальные отступы секций */
+  .section {
+    @apply py-12 md:py-20;
+  }
+
+  /* Белая карточка с тенью */
+  .card {
+    border-radius: var(--radius-card);
+    @apply bg-white  ring-1 ring-black/5;
+  }
+
+  /* Синие круглые иконки */
+  .icon-circle {
+    @apply flex items-center justify-center text-white bg-[color:var(--primary)];
+    border-radius: var(--radius-pill);
+  }
+
+  /* Кнопка */
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold text-white px-6 md:px-8 py-3 rounded-[var(--radius-pill)] bg-[color:var(--primary)] hover:brightness-110 transition;
+  }
+}
+
+/* гладкий скролл по всей странице */
+html {
+  scroll-behavior: smooth;
+}
+
+/* высота фикс-хедера (под неё делаем отступ при скролле) */
+:root {
+  --header-h: 80px;
+}
+
+/* подстрой по факту */
+
+/* единый класс для секций-якорей */
+.anchor {
+  scroll-margin-top: var(--header-h);
+  /* чтобы заголовок не прятался под хедером */
 }
